@@ -56,19 +56,27 @@ public:
         parallel
     };
 
-    AutomationObject(Mode mode, const QString &uuid, const QString &name, const QString &note, bool active, bool log, qint32 debounce, qint64 lastTriggered) :
-        QObject(nullptr), m_mode(mode), m_uuid(uuid), m_name(name), m_note(note), m_active(active), m_log(log), m_debounce(debounce), m_lastTriggered(lastTriggered), m_counter(1) {}
+    AutomationObject(Mode mode, const QString &uuid, const QString &name) :
+        QObject(nullptr), m_mode(mode), m_uuid(uuid), m_name(name), m_active(false), m_log(false), m_debounce(0), m_lastTriggered(0), m_counter(1) {}
 
     inline Mode mode(void) { return m_mode; }
     inline QString uuid(void) { return m_uuid; }
     inline QString name(void) { return m_name; }
+
     inline QString note(void) { return m_note; }
+    inline void setNote(const QString &value) { m_note = value; }
 
     inline bool active(void) { return m_active; }
+    inline void setActive(bool value) { m_active = value; }
+
     inline bool log(void) { return m_log; }
+    inline void setLog(bool value) { m_log = value; }
+
     inline qint32 debounce(void) { return m_debounce; }
+    inline void setDebounce(qint32 value) { m_debounce = value; }
 
     inline qint64 lastTriggered(void) { return m_lastTriggered; }
+    inline void setLastTriggered(qint64 value) { m_lastTriggered = value; }
     inline void updateLastTriggered(void) { m_lastTriggered = QDateTime::currentMSecsSinceEpoch(); }
 
     inline qint64 counter(void) { return m_counter; }
